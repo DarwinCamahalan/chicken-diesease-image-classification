@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2c42"/><stop offset="1" stop-color="#12121a"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eceaf2"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#000" flood-opacity=".38"/></filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="190" fill="url(#bg)"/>
+  <rect x="232" y="220" width="560" height="580" rx="104" fill="url(#card)" filter="url(#sh)"/>
+  <g fill="#ef4444">
+    <circle cx="452" cy="364" r="46"/>
+    <circle cx="508" cy="338" r="54"/>
+    <circle cx="566" cy="362" r="46"/>
+  </g>
+  <path d="M392 800c-6-96 4-178 24-226h196c14 74 30 150 36 226z" fill="url(#ac)"/>
+  <circle cx="512" cy="500" r="136" fill="url(#ac)"/>
+  <path d="M636 462l96 38-96 38z" fill="#f97316" stroke="#f97316" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M624 548c22 6 36 30 36 58 0 30-18 50-36 50s-34-22-30-50c3-26 12-52 30-58z" fill="#ef4444"/>
+  <circle cx="566" cy="468" r="26" fill="#1c1917"/>
+  <circle cx="575" cy="459" r="8" fill="#fff"/>
+  <circle cx="742" cy="748" r="132" fill="#14141c"/>
+  <circle cx="742" cy="748" r="106" fill="url(#ac)"/>
+  <path d="M742 690v116M684 748h116" stroke="#fff" stroke-width="36" stroke-linecap="round"/>
+</svg>
