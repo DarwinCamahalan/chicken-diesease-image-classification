@@ -1,0 +1,49 @@
+name: Release
+
+# Builds the Android APK and attaches it to a GitHub release.
+# Run it by hand (Actions > Release > Run workflow) to get the APK as a build artifact,
+# or push a tag such as v1.0.0 to publish it on the releases page.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    name: Android app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The project was written for Flutter 3.10 (Dart 3.0) with Android Gradle Plugin 7.3.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.10.6"
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - run: cp build/app/outputs/flutter-apk/app-release.apk Chicken-Disease-Classifier.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Chicken-Disease-Classifier
+          path: Chicken-Disease-Classifier.apk
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${{ github.ref_name }}" Chicken-Disease-Classifier.apk
+          --title "Chicken Disease Classifier ${{ github.ref_name }}"
+          --notes "Android APK. Open it on the phone and allow the install. Download page: https://darwincamahalan.github.io/chicken-diesease-image-classification/"
